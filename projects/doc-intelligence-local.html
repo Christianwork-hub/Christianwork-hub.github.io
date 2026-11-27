@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Doc Intelligence Local — AI Document Assistant | Christian Grieco</title>
+
+  <meta
+    name="description"
+    content="A local AI document intelligence assistant combining LangGraph RAG, Qdrant, OCR, structured extraction and document guardrails."
+  >
+
+  <meta name="theme-color" content="#090b0a">
+
+  <link rel="canonical" href="https://christianwork-hub.github.io/projects/doc-intelligence-local.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case-study.css">
+</head>
+
+<body class="case-page">
+
+  <header class="case-header">
+    <div class="case-container case-header-inner">
+      <a class="case-logo" href="../index.html">
+        CHRISTIAN GRIECO<span>.</span>
+      </a>
+
+      <a class="case-back" href="../index.html#projects">
+        <span aria-hidden="true">←</span> Back to portfolio
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="case-hero">
+      <div class="case-container">
+
+        <p class="case-eyebrow">PROJECT 04 / GENERATIVE AI &amp; DOCUMENT INTELLIGENCE</p>
+
+        <h1>
+          Doc Intelligence Local<span class="case-accent">.</span>
+          <br>
+          <span class="case-subtitle">AI-powered document intelligence</span>
+        </h1>
+
+        <p class="case-lead">
+          A local AI assistant designed to transform business documents
+          into searchable knowledge. It combines document ingestion,
+          OCR, retrieval-augmented generation and structured data extraction
+          to answer questions with traceable document references.
+        </p>
+
+        <div class="case-tags">
+          <span>Python</span>
+          <span>LangGraph</span>
+          <span>RAG</span>
+          <span>Qdrant</span>
+          <span>Ollama</span>
+          <span>FastAPI</span>
+          <span>OCR</span>
+          <span>Streamlit</span>
+        </div>
+
+        <div class="case-actions">
+          <a
+            class="case-button case-button-primary"
+            href="https://github.com/Christianwork-hub/doc-intelligence-local"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View source code ↗
+          </a>
+
+          <a class="case-button case-button-secondary" href="#architecture">
+            Explore architecture ↓
+          </a>
+        </div>
+
+        <div class="case-cover case-cover-placeholder">
+          <div>
+            <span>DOCUMENT INTELLIGENCE</span>
+            <strong>From documents to knowledge.</strong>
+            <span>LOCAL AI · RAG · OCR · STRUCTURED EXTRACTION</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="case-section">
+      <div class="case-container">
+
+        <p class="case-eyebrow">01 / OVERVIEW</p>
+        <h2>Making business documents searchable and actionable.</h2>
+
+        <div class="case-two-columns">
+          <div>
+            <h3>The challenge</h3>
+            <p>
+              Business information is often distributed across different
+              document formats, including PDF manuals, contracts, invoices,
+              procedures and scanned files.
+            </p>
+            <p>
+              Finding specific information manually can be time-consuming,
+              while extracting structured data from documents requires
+              additional processing and validation.
+            </p>
+          </div>
+
+          <div>
+            <h3>The solution</h3>
+            <p>
+              I developed a local AI document assistant that processes
+              multiple document formats, indexes their content and answers
+              natural-language questions through a LangGraph-based RAG
+              pipeline.
+            </p>
+            <p>
+              The system also supports structured invoice extraction,
+              validation checks and source references to make retrieved
+              information easier to inspect.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="case-section case-section-alt">
+      <div class="case-container">
+
+        <p class="case-eyebrow">02 / CORE CAPABILITIES</p>
+        <h2>Document processing beyond simple text extraction.</h2>
+
+        <div class="case-feature-grid">
+
+          <article class="case-feature">
+            <span class="case-number">01</span>
+            <h3>Multi-format ingestion</h3>
+            <p>
+              Processes PDF, DOCX, TXT and image files. Digital PDFs are
+              parsed directly, while scanned documents can use OCR fallback.
+            </p>
+            <span class="case-detail">PyPDF · Python-docx · Tesseract OCR</span>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-number">02</span>
+            <h3>Context-aware RAG</h3>
+            <p>
+              Retrieves relevant document passages through semantic search,
+              applies score-based ranking and provides answers with
+              document and page references.
+            </p>
+            <span class="case-detail">LangGraph · Qdrant · Parent-Child Chunking</span>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-number">03</span>
+            <h3>Structured extraction</h3>
+            <p>
+              Extracts invoice information into structured JSON using
+              Pydantic models and validates arithmetic relationships
+              between taxable amounts, VAT and totals.
+            </p>
+            <span class="case-detail">Pydantic · JSON · Validation</span>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-number">04</span>
+            <h3>Document guardrails</h3>
+            <p>
+              Applies heuristic checks for prompt injection, suspicious
+              document content, off-topic questions and insufficient
+              retrieval evidence.
+            </p>
+            <span class="case-detail">Input Validation · Output Checks · PII Scrubbing</span>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-number">05</span>
+            <h3>Analytics &amp; evaluation</h3>
+            <p>
+              Includes a dashboard for query statistics, latency and
+              refusal monitoring, alongside a RAGAS evaluation setup.
+            </p>
+            <span class="case-detail">Streamlit · RAGAS · Evaluation Dataset</span>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-number">06</span>
+            <h3>Local-first AI</h3>
+            <p>
+              Uses locally hosted language and embedding models through
+              Ollama, with Qdrant and application services running
+              in a containerized environment.
+            </p>
+            <span class="case-detail">Ollama · Docker Compose · Local Processing</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="case-section" id="architecture">
+      <div class="case-container">
+
+        <p class="case-eyebrow">03 / SYSTEM ARCHITECTURE</p>
+        <h2>A modular pipeline for document intelligence.</h2>
+
+        <p class="case-section-intro">
+          The application separates document ingestion, vector retrieval,
+          orchestration and user interaction into dedicated components.
+          LangGraph coordinates the question-answering workflow, while
+          FastAPI exposes the backend services.
+        </p>
+
+        <div class="case-flow">
+
+          <div class="case-flow-node">
+            <strong>DOCUMENT INPUT</strong>
+            <span>PDF · DOCX · TXT · PNG · JPG</span>
+          </div>
+
+          <div class="case-flow-arrow">↓</div>
+
+          <div class="case-flow-node">
+            <strong>DOCUMENT PROCESSING</strong>
+            <span>Parsing · OCR fallback · Text extraction</span>
+          </div>
+
+          <div class="case-flow-arrow">↓</div>
+
+          <div class="case-flow-node case-flow-router">
+            <strong>CHUNKING &amp; INDEXING</strong>
+            <span>Parent-Child chunks · Embeddings · Qdrant</span>
+          </div>
+
+          <div class="case-flow-arrow">↓</div>
+
+          <div class="case-flow-node">
+            <strong>USER QUESTION</strong>
+            <span>Natural-language query</span>
+          </div>
+
+          <div class="case-flow-arrow">↓</div>
+
+          <div class="case-flow-node case-flow-router">
+            <strong>LANGGRAPH RAG PIPELINE</strong>
+            <span>Input validation · Retrieval · Ranking · Generation</span>
+          </div>
+
+          <div class="case-flow-arrow">↓</div>
+
+          <div class="case-flow-branches">
+
+            <div class="case-flow-branch">
+              <span class="case-branch-label">RETRIEVAL</span>
+              <strong>Qdrant</strong>
+              <span>Semantic search</span>
+              <span>Source selection</span>
+            </div>
+
+            <div class="case-flow-branch">
+              <span class="case-branch-label">GENERATION</span>
+              <strong>Ollama</strong>
+              <span>Local LLM</span>
+              <span>Context-grounded answer</span>
+            </div>
+
+            <div class="case-flow-branch">
+              <span class="case-branch-label">PERSISTENCE</span>
+              <strong>SQLite</strong>
+              <span>Application data</span>
+              <span>Query analytics</span>
+            </div>
+
+          </div>
+
+          <div class="case-flow-arrow">↓</div>
+
+          <div class="case-flow-node">
+            <strong>RESPONSE</strong>
+            <span>Answer · Sources · Confidence score · Refusal status</span>
+          </div>
+
+        </div>
+
+        <div class="case-note">
+          <strong>Local-first architecture:</strong>
+          Language-model inference and document retrieval are designed
+          to run locally through Ollama and Qdrant. The deployment
+          configuration should be checked before making any guarantee
+          about network isolation or external data transfers.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INGESTION -->
+    <section class="case-section case-section-alt">
+      <div class="case-container">
+
+        <p class="case-eyebrow">04 / DOCUMENT INGESTION</p>
+        <h2>Turning different file formats into searchable knowledge.</h2>
+
+        <div class="case-two-columns">
+          <div>
+            <h3>Parsing &amp; OCR</h3>
+            <p>
+              The ingestion layer extracts text from digital documents
+              and supports scanned content through Tesseract OCR.
+            </p>
+
+            <ul class="case-list">
+              <li><strong>PDF:</strong> text extraction with pypdf.</li>
+              <li><strong>Scanned PDF:</strong> OCR fallback when extracted text is insufficient.</li>
+              <li><strong>DOCX:</strong> text extraction with python-docx.</li>
+              <li><strong>TXT:</strong> direct text reading.</li>
+              <li><strong>Images:</strong> OCR-based text extraction.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Parent-Child chunking</h3>
+            <p>
+              Documents are split into larger parent sections and smaller
+              child chunks. The child chunks are used for semantic
+              retrieval, while metadata preserves their relationship
+              with the original document and page.
+            </p>
+
+            <ul class="case-list">
+              <li><strong>Parent chunks:</strong> broader contextual sections.</li>
+              <li><strong>Child chunks:</strong> smaller searchable passages.</li>
+              <li><strong>Metadata:</strong> document ID, name, page and chunk references.</li>
+              <li><strong>Vector indexing:</strong> embeddings stored in Qdrant.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="case-rag-diagram">
+          <div class="case-rag-parent">
+            <strong>Original document</strong>
+            <span>PDF · DOCX · TXT · Image</span>
+          </div>
+
+          <div class="case-rag-connectors">↓</div>
+
+          <div class="case-rag-parent">
+            <strong>Text extraction &amp; OCR</strong>
+            <span>Normalized document content</span>
+          </div>
+
+          <div class="case-rag-connectors">↓</div>
+
+          <div class="case-rag-children">
+            <div>Child chunk 01</div>
+            <div>Child chunk 02</div>
+            <div>Child chunk 03</div>
+          </div>
+
+          <p>
+            Smaller passages are indexed for semantic retrieval while
+            retaining their document and page metadata.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RAG -->
+    <section class="case-section">
+      <div class="case-container">
+
+        <p class="case-eyebrow">05 / RETRIEVAL &amp; GENERATION</p>
+        <h2>Grounded answers with document references.</h2>
+
+        <div class="case-two-columns">
+          <div>
+            <h3>Retrieval workflow</h3>
+            <p>
+              The LangGraph pipeline retrieves relevant passages from
+              Qdrant and selects a reduced set of sources for the
+              generation step.
+            </p>
+
+            <ul class="case-list">
+              <li>Input validation before graph execution.</li>
+              <li>Semantic similarity search in Qdrant.</li>
+              <li>Score-based ordering and duplicate removal.</li>
+              <li>Selection of the most relevant source passages.</li>
+              <li>Context-grounded response generation through Ollama.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Evidence-aware responses</h3>
+            <p>
+              The generation prompt instructs the model to answer using
+              the retrieved context and provide document references.
+              The graph checks whether sources are available and can
+              refuse requests when evidence is insufficient.
+            </p>
+
+            <ul class="case-list">
+              <li>Document names and page references.</li>
+              <li>Source-presence enforcement.</li>
+              <li>Heuristic confidence threshold.</li>
+              <li>Explicit refusal when retrieval evidence is insufficient.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="case-note">
+          <strong>Implementation detail:</strong>
+          The current ranking stage orders retrieved passages using
+          their similarity scores and removes duplicates. It does not
+          use a separate machine-learning Cross-Encoder reranker.
+          The confidence value is a heuristic derived from retrieval
+          scores, not a calibrated probability of answer correctness.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STRUCTURED EXTRACTION -->
+    <section class="case-section case-section-alt">
+      <div class="case-container">
+
+        <p class="case-eyebrow">06 / STRUCTURED DATA EXTRACTION</p>
+        <h2>From invoice text to validated structured data.</h2>
+
+        <div class="case-two-columns">
+          <div>
+            <h3>Extraction</h3>
+            <p>
+              In addition to conversational document search, the
+              application supports structured invoice information
+              extraction.
+            </p>
+            <p>
+              Extracted fields are organized through Pydantic models
+              and serialized into JSON, making the output easier
+              to consume and inspect.
+            </p>
+          </div>
+
+          <div>
+            <h3>Validation</h3>
+            <p>
+              The application includes arithmetic consistency checks
+              to compare the taxable subtotal, VAT amount and invoice
+              total.
+            </p>
+            <p>
+              These checks help identify inconsistencies in extracted
+              values rather than blindly accepting the model output.
+            </p>
+          </div>
+        </div>
+
+        <div class="case-flow">
+          <div class="case-flow-node">
+            <strong>INVOICE DOCUMENT</strong>
+            <span>PDF or image</span>
+          </div>
+
+          <div class="case-flow-arrow">↓</div>
+
+          <div class="case-flow-node">
+            <strong>TEXT EXTRACTION</strong>
+            <span>Parsing or OCR</span>
+          </div>
+
+          <div class="case-flow-arrow">↓</div>
+
+          <div class="case-flow-node case-flow-router">
+            <strong>STRUCTURED EXTRACTION</strong>
+            <span>LLM · Pydantic schema</span>
+          </div>
+
+          <div class="case-flow-arrow">↓</div>
+
+          <div class="case-flow-node">
+            <strong>VALIDATION</strong>
+            <span>Subtotal + VAT = Total</span>
+          </div>
+
+          <div class="case-flow-arrow">↓</div>
+
+          <div class="case-flow-node">
+            <strong>STRUCTURED JSON</strong>
+            <span>Validated invoice fields</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- GUARDRAILS -->
+    <section class="case-section">
+      <div class="case-container">
+
+        <p class="case-eyebrow">07 / GUARDRAILS &amp; RELIABILITY</p>
+        <h2>Additional checks around the RAG workflow.</h2>
+
+        <div class="case-feature-grid">
+
+          <article class="case-feature">
+            <span class="case-number">01</span>
+            <h3>Input validation</h3>
+            <p>
+              Checks question length and applies heuristic patterns
+              to identify prompt injection attempts and off-topic queries.
+            </p>
+            <span class="case-detail">Input checks</span>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-number">02</span>
+            <h3>Document injection checks</h3>
+            <p>
+              Scans extracted document text for configured suspicious
+              patterns before treating its content as knowledge.
+            </p>
+            <span class="case-detail">Pattern-based detection</span>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-number">03</span>
+            <h3>PII scrubbing</h3>
+            <p>
+              Applies regular-expression-based replacement to selected
+              personal-data patterns for logging purposes.
+            </p>
+            <span class="case-detail">Email · Phone · Tax code · IBAN</span>
+          </article>
+
+          <article class="case-feature">
+            <span class="case-number">04</span>
+            <h3>Evidence checks</h3>
+            <p>
+              Verifies that retrieved sources are present and applies
+              a confidence threshold before returning an answer.
+            </p>
+            <span class="case-detail">Source validation · Refusal</span>
+          </article>
+
+        </div>
+
+        <div class="case-note">
+          <strong>Security scope:</strong>
+          These controls are heuristic safeguards based on configured
+          patterns and validation rules. They provide an additional
+          defensive layer, not a guarantee against prompt injection
+          or personal-data disclosure.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EVALUATION -->
+    <section class="case-section case-section-alt">
+      <div class="case-container">
+
+        <p class="case-eyebrow">08 / MONITORING &amp; EVALUATION</p>
+        <h2>Designed to make retrieval quality measurable.</h2>
+
+        <div class="case-two-columns">
+          <div>
+            <h3>Application analytics</h3>
+            <p>
+              The dashboard provides visibility into query activity,
+              response latency and refusal behavior, helping inspect
+              how the application performs during use.
+            </p>
+          </div>
+
+          <div>
+            <h3>RAG evaluation setup</h3>
+            <p>
+              The project includes a golden question-and-answer dataset
+              and a RAGAS evaluation setup covering faithfulness,
+              answer relevancy and context precision.
+            </p>
+          </div>
+        </div>
+
+        <div class="case-note">
+          <strong>Evaluation transparency:</strong>
+          The repository documents target thresholds for evaluation.
+          These targets are not presented as achieved benchmark results.
+          Actual performance should be assessed by running the evaluation
+          against the test dataset.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY -->
+    <section class="case-section">
+      <div class="case-container">
+
+        <p class="case-eyebrow">09 / TECHNOLOGY STACK</p>
+        <h2>Tools and technologies.</h2>
+
+        <div class="case-stack-grid">
+
+          <div>
+            <h3>AI &amp; Orchestration</h3>
+            <p>Python · LangGraph · Ollama · LLM integration</p>
+          </div>
+
+          <div>
+            <h3>Retrieval &amp; Embeddings</h3>
+            <p>Qdrant · Semantic Search · Parent-Child Chunking</p>
+          </div>
+
+          <div>
+            <h3>Document Processing</h3>
+            <p>pypdf · python-docx · Tesseract OCR · Pydantic</p>
+          </div>
+
+          <div>
+            <h3>Backend &amp; Data</h3>
+            <p>FastAPI · SQLite · Streamlit</p>
+          </div>
+
+          <div>
+            <h3>Infrastructure</h3>
+            <p>Docker · Docker Compose</p>
+          </div>
+
+          <div>
+            <h3>Evaluation &amp; Quality</h3>
+            <p>RAGAS · pytest · Ruff</p>
+          </div>
+
+        </div>
+
+        <p class="case-stack-note">
+          Configured local models: llama3.2:3b for language generation
+          and nomic-embed-text for embeddings.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="case-section case-outro">
+      <div class="case-container">
+
+        <p class="case-eyebrow">10 / PROJECT LINKS</p>
+        <h2>Explore the implementation.</h2>
+
+        <p>
+          The repository includes the application source code,
+          ingestion and retrieval modules, graph workflow,
+          guardrails, tests, configuration and setup instructions.
+          It also provides synthetic sample documents for demonstration.
+        </p>
+
+        <div class="case-actions">
+          <a
+            class="case-button case-button-primary"
+            href="https://github.com/Christianwork-hub/doc-intelligence-local"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View GitHub repository ↗
+          </a>
+
+          <a class="case-button case-button-secondary" href="../index.html#projects">
+            Back to all projects
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="case-footer">
+    <div class="case-container">
+      <span>© <span id="case-year"></span> Christian Grieco</span>
+      <a href="../index.html">Portfolio home ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("case-year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
